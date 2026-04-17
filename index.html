@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ana Paula Advocacia</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&amp;family=Noto+Serif:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#5a441c",
+                        "on-tertiary-fixed": "#0d1b35",
+                        "surface-container-high": "#eae8e5",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#efeeeb",
+                        "on-surface-variant": "#4d463b",
+                        "surface-dim": "#dbdad7",
+                        "secondary-container": "#eee0d9",
+                        "on-secondary-container": "#6c625d",
+                        "on-surface": "#1b1c1a",
+                        "background": "#fbf9f6",
+                        "on-background": "#1b1c1a",
+                        "surface": "#fbf9f6",
+                        "secondary": "#665c57",
+                        "surface-tint": "#735b30",
+                        "primary-fixed-dim": "#e2c28f",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#271900",
+                        "on-tertiary-container": "#3a4764",
+                        "on-primary-fixed-variant": "#59431b",
+                        "surface-container-highest": "#e4e2df",
+                        "on-secondary-fixed-variant": "#4e4540",
+                        "inverse-primary": "#e2c28f",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#211a16",
+                        "tertiary-container": "#a9b6d8",
+                        "tertiary": "#515e7c",
+                        "primary-container": "#d1b280",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f5f3f0",
+                        "primary-fixed": "#ffdeaa",
+                        "on-tertiary-fixed-variant": "#3a4663",
+                        "primary": "#735b30",
+                        "outline": "#7f7669",
+                        "tertiary-fixed": "#d8e2ff",
+                        "inverse-on-surface": "#f2f0ed",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#30312f",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#eee0d9",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed-dim": "#b9c6e9",
+                        "surface-bright": "#fbf9f6",
+                        "surface-variant": "#e4e2df",
+                        "outline-variant": "#d0c5b6",
+                        "secondary-fixed-dim": "#d1c4bd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {},
+                    "fontFamily": {
+                        "headline": ["Noto Serif"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                        'soft-lg': '0 10px 30px -5px rgba(0, 0, 0, 0.08)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-nav {
+            background: rgba(251, 249, 246, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #735b30, #a88d5c);
+            color: #ffffff;
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 4px 14px 0 rgba(115, 91, 48, 0.39);
+        }
+        .btn-primary:hover {
+            opacity: 0.95;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(115, 91, 48, 0.23);
+        }
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.1);
+            background-color: #ffffff; 
+        }
+        .accordion-content {
+            transition: max-height 0.4s ease-in-out, background-color 0.4s ease-in-out;
+            max-height: 0;
+            overflow: hidden;
+        }
+        .accordion-item:focus-within .accordion-content {
+            max-height: 200px;
+            background-color: #f5f3f0; /* surface-container-low */
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar (Shared Component) -->
+<nav class="fixed top-0 w-full z-50 glass-nav shadow-soft">
+<div class="flex justify-between items-center px-8 py-5 max-w-7xl mx-auto">
+<div class="font-headline text-2xl font-bold text-on-surface tracking-tight uppercase">
+<span class="font-light text-primary mr-1">ANA</span>PAULA
+            </div>
+<div class="hidden md:flex space-x-10">
+<a class="font-body font-medium text-sm tracking-widest uppercase text-on-surface/80 hover:text-primary transition-colors duration-300" href="#servicos">Serviços</a>
+<a class="font-body font-medium text-sm tracking-widest uppercase text-on-surface/80 hover:text-primary transition-colors duration-300" href="#sobre">Sobre</a>
+<a class="font-body font-medium text-sm tracking-widest uppercase text-on-surface/80 hover:text-primary transition-colors duration-300" href="#faq">FAQ</a>
+</div>
+<a class="hidden md:inline-flex items-center justify-center px-7 py-3 text-sm font-semibold tracking-wide uppercase rounded-lg btn-primary" href="#contato">
+                Agendar Consultoria
+            </a>
+<!-- Mobile Menu Icon (Placeholder) -->
+<button class="md:hidden text-on-surface hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-3xl">menu</span>
+</button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="pt-28">
+<!-- Hero Section -->
+<section class="relative min-h-[819px] flex items-center px-8 py-16 overflow-hidden max-w-7xl mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center z-10 w-full">
+<div class="space-y-8 max-w-2xl">
+<div class="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-bold tracking-widest uppercase mb-2">
+                        Advogada Trabalhista
+                    </div>
+<h1 class="font-headline text-5xl md:text-6xl lg:text-[4.5rem] leading-tight text-on-surface">
+                        Protegendo os seus direitos e garantindo a justiça no trabalho.
+                    </h1>
+<p class="font-body text-lg md:text-xl text-on-surface-variant font-light max-w-lg leading-relaxed">
+                        Advocacia trabalhista em Imbituba/SC. Segurança jurídica para a sua carreira, com excelência e dedicação na defesa do trabalhador.
+                    </p>
+<div class="pt-6">
+<a class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold tracking-wide uppercase rounded-lg btn-primary" href="#contato">
+                            Agendar Consultoria
+                        </a>
+</div>
+</div>
+<!-- Legal Professional Image -->
+<div class="relative h-[500px] lg:h-[650px] w-full rounded-2xl overflow-hidden shadow-soft-lg flex items-center justify-center group">
+<img alt="Modern elegant law office interior with professional details" class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" data-alt="modern sophisticated law office interior, bright natural lighting, wooden details, scales of justice visible on desk, premium professional setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZZRSsjs3xQAyXMQRzCOVzIXOHdfAqXeg6HFF8m5ARohxHgExJ87ruJ1BIIXzzEvG_TfcHoH6X-GSWoYdGfsix5hg7UvznsHKtDkqBfl22kZqECWwfYOGK_eZMXJJX5ARUPfiXPhybuhnTZJJZOaZkqpxKiDFf-Cwbrw8xHQTi5n6gsu_8_JIkOGDmJBXUQvHDe-Ay4JUvgHNH9Du734XRmECVUWx9FXyyg1wOcapjTUy04SI0WdmP4nfnM9UE7JidKup7Jr4bSA4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+</div>
+</div>
+</section>
+<!-- Trust Bar -->
+<section class="bg-white shadow-soft py-14 px-8 mt-12">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-center items-center md:space-x-20 space-y-8 md:space-y-0 text-center font-body text-sm md:text-base text-on-surface-variant tracking-widest uppercase font-medium">
+<div class="flex items-center space-x-4">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 0;">work</span>
+<span>Centenas de Trabalhadores Atendidos</span>
+</div>
+<div class="hidden md:block w-px h-8 bg-outline-variant/40"></div>
+<div class="flex items-center space-x-4">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 0;">gavel</span>
+<span>OAB/RS nº 31329</span>
+</div>
+<div class="hidden md:block w-px h-8 bg-outline-variant/40"></div>
+<div class="flex items-center space-x-4">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 0;">workspace_premium</span>
+<span>Atendimento Especializado</span>
+</div>
+</div>
+</section>
+<!-- Services Section (Bento Grid Style) -->
+<section class="py-32 px-8 max-w-7xl mx-auto" id="servicos">
+<div class="mb-20 text-center max-w-3xl mx-auto">
+<h2 class="font-headline text-4xl md:text-5xl text-on-surface mb-6">Nossas Especialidades</h2>
+<p class="font-body text-lg text-on-surface-variant font-light leading-relaxed">Atuação focada na defesa estratégica dos seus direitos trabalhistas, com atendimento próximo e personalizado.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+<!-- Direito do Trabalho Card -->
+<div class="bg-white border border-surface-variant p-12 rounded-2xl card-hover relative overflow-hidden group shadow-soft">
+<div class="absolute top-0 right-0 p-8 opacity-5 transform translate-x-4 -translate-y-4 group-hover:scale-110 transition-transform duration-700">
+<span class="material-symbols-outlined text-9xl text-primary" style="font-variation-settings: 'FILL' 1;">work_history</span>
+</div>
+<div class="relative z-10">
+<div class="w-16 h-16 bg-surface-container-low rounded-xl flex items-center justify-center mb-8 shadow-sm text-primary">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 0;">balance</span>
+</div>
+<h3 class="font-headline text-3xl text-on-surface mb-4">Reclamações Trabalhistas</h3>
+<p class="font-body text-on-surface-variant mb-8 font-light text-lg leading-relaxed">Garantimos que seus direitos sejam respeitados. Atuação firme na cobrança de verbas devidas.</p>
+<ul class="space-y-4 font-body text-base text-on-surface-variant">
+<li class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 0;">check_circle</span>
+<span>Horas Extras e Adicionais</span>
+</li>
+<li class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 0;">check_circle</span>
+<span>Reconhecimento de Vínculo</span>
+</li>
+<li class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 0;">check_circle</span>
+<span>Equiparação Salarial</span>
+</li>
+</ul>
+</div>
+</div>
+<!-- Rescisões e Assédio Card -->
+<div class="bg-white border border-surface-variant p-12 rounded-2xl card-hover relative overflow-hidden group shadow-soft">
+<div class="absolute top-0 right-0 p-8 opacity-5 transform translate-x-4 -translate-y-4 group-hover:scale-110 transition-transform duration-700">
+<span class="material-symbols-outlined text-9xl text-primary" style="font-variation-settings: 'FILL' 1;">health_and_safety</span>
+</div>
+<div class="relative z-10">
+<div class="w-16 h-16 bg-surface-container-low rounded-xl flex items-center justify-center mb-8 shadow-sm text-primary">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 0;">shield</span>
+</div>
+<h3 class="font-headline text-3xl text-on-surface mb-4">Rescisões e Assédio</h3>
+<p class="font-body text-on-surface-variant mb-8 font-light text-lg leading-relaxed">Proteção completa no término do contrato e combate a práticas abusivas no ambiente de trabalho.</p>
+<ul class="space-y-4 font-body text-base text-on-surface-variant">
+<li class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 0;">check_circle</span>
+<span>Cálculo de Verbas Rescisórias</span>
+</li>
+<li class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 0;">check_circle</span>
+<span>Assédio Moral e Sexual</span>
+</li>
+<li class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 0;">check_circle</span>
+<span>Doenças Ocupacionais</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- Authority Section -->
+<section class="py-32 px-8 bg-white border-y border-surface-variant shadow-soft relative" id="sobre">
+<div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+<div class="lg:col-span-5 relative">
+<div class="aspect-[3/4] rounded-2xl overflow-hidden shadow-soft-lg relative">
+<img alt="Professional woman in a well-lit office" class="w-full h-full object-cover" data-alt="portrait of a mature professional woman in a bright, modern office with soft natural lighting, wearing an elegant neutral suit, warm and confident expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgTm7rmUE7N7oz5pO0FwplyDSf7ePiYfuPsujDa-ABZUMj2e9KadMSSn-NIZIIQ5nFE7iFe4GqTmEVe_UnofpHJWvqLi1xvdq_cUhCEQuxd_T4J1a9vtVOjbOVA6TbmnWxaZk-9fcHQDxC9YVWa-TDAYZofWcrQs3TeRL1w5Gq5PkJywt5zeRU9whul-DHUT096gtiDYCYL_iI5hkGGgwucyfj7Xyt7T0xQik5jYwFjAq4hCRQ1dUup4MXSsMtC2xnAc1l9yfhF5U"/>
+</div>
+<!-- Decorative element breaking grid -->
+<div class="absolute -bottom-8 -right-8 w-56 h-56 bg-surface rounded-2xl p-8 shadow-soft-lg hidden md:flex flex-col justify-center border border-white/50 backdrop-blur-md">
+<span class="font-headline text-5xl text-primary mb-3">15+</span>
+<span class="font-body text-base text-on-surface-variant font-medium leading-tight">Anos de experiência jurídica</span>
+</div>
+</div>
+<div class="lg:col-span-7 space-y-8 lg:pl-8">
+<h2 class="font-headline text-4xl md:text-5xl text-on-surface">Dra. Ana Paula</h2>
+<p class="font-body text-xl text-on-surface-variant font-light leading-relaxed">
+                        Acredito que o Direito do Trabalho é a base da dignidade. Por trás de cada processo, existem trabalhadores que merecem ter seus esforços reconhecidos e seus direitos garantidos.
+                    </p>
+<p class="font-body text-lg text-on-surface-variant leading-relaxed font-light">
+                        Com base em Imbituba/SC, nosso escritório nasceu da necessidade de oferecer um atendimento especializado e combativo. Nossa missão é proporcionar segurança jurídica através de estratégias claras, atuando incansavelmente na defesa do trabalhador.
+                    </p>
+<div class="pt-6">
+<a class="inline-flex items-center space-x-3 text-primary hover:text-on-primary-container transition-colors duration-300 group font-bold tracking-widest uppercase text-sm" href="#contato">
+<span class="border-b-2 border-primary group-hover:border-on-primary-container pb-1 transition-colors">Conheça nossa trajetória</span>
+<span class="material-symbols-outlined text-lg transform group-hover:translate-x-2 transition-transform" style="font-variation-settings: 'FILL' 0;">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="py-32 px-8 max-w-4xl mx-auto" id="faq">
+<div class="text-center mb-16">
+<h2 class="font-headline text-4xl md:text-5xl text-on-surface mb-6">Dúvidas Frequentes</h2>
+<p class="font-body text-lg text-on-surface-variant font-light">Esclarecimentos iniciais sobre nossos principais temas de atuação em direito do trabalho.</p>
+</div>
+<div class="space-y-6">
+<!-- FAQ Item 1 -->
+<div class="accordion-item bg-white shadow-sm hover:shadow-soft border border-surface-variant rounded-2xl overflow-hidden transition-all duration-300" tabindex="0">
+<div class="px-8 py-6 flex justify-between items-center cursor-pointer hover:bg-surface-container-lowest transition-colors">
+<h4 class="font-body font-semibold text-lg text-on-surface">Fui demitido, quais são meus direitos?</h4>
+<span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 0;">expand_more</span>
+</div>
+<div class="accordion-content bg-surface-container-low px-8">
+<p class="py-6 font-body text-base text-on-surface-variant font-light leading-relaxed border-t border-surface-variant/50">
+                            Depende do tipo de demissão. Em geral, na demissão sem justa causa, você tem direito a saldo de salário, aviso prévio, 13º proporcional, férias vencidas e proporcionais + 1/3, multa de 40% sobre o FGTS e liberação das guias para seguro-desemprego.
+                        </p>
+</div>
+</div>
+<!-- FAQ Item 2 -->
+<div class="accordion-item bg-white shadow-sm hover:shadow-soft border border-surface-variant rounded-2xl overflow-hidden transition-all duration-300" tabindex="0">
+<div class="px-8 py-6 flex justify-between items-center cursor-pointer hover:bg-surface-container-lowest transition-colors">
+<h4 class="font-body font-semibold text-lg text-on-surface">Como provar horas extras que não foram pagas?</h4>
+<span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 0;">expand_more</span>
+</div>
+<div class="accordion-content bg-surface-container-low px-8">
+<p class="py-6 font-body text-base text-on-surface-variant font-light leading-relaxed border-t border-surface-variant/50">
+                            Horas extras podem ser provadas por meio de cartões de ponto, testemunhas, e-mails enviados fora do horário de expediente, mensagens de WhatsApp com o empregador e registros de catraca ou login em sistemas.
+                        </p>
+</div>
+</div>
+<!-- FAQ Item 3 -->
+<div class="accordion-item bg-white shadow-sm hover:shadow-soft border border-surface-variant rounded-2xl overflow-hidden transition-all duration-300" tabindex="0">
+<div class="px-8 py-6 flex justify-between items-center cursor-pointer hover:bg-surface-container-lowest transition-colors">
+<h4 class="font-body font-semibold text-lg text-on-surface">O que configura assédio moral no trabalho?</h4>
+<span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 0;">expand_more</span>
+</div>
+<div class="accordion-content bg-surface-container-low px-8">
+<p class="py-6 font-body text-base text-on-surface-variant font-light leading-relaxed border-t border-surface-variant/50">
+                            O assédio moral é caracterizado pela exposição do trabalhador a situações humilhantes e constrangedoras, repetitivas e prolongadas durante a jornada de trabalho e no exercício de suas funções, como xingamentos, isolamento, metas abusivas, entre outros.
+                        </p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="w-full py-16 px-8 bg-white border-t border-surface-variant shadow-[0_-4px_20px_rgba(0,0,0,0.02)]" id="contato">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-7xl mx-auto">
+<!-- Brand & Location -->
+<div class="space-y-6">
+<div class="font-headline text-xl text-on-surface uppercase tracking-tight">
+<span class="font-light text-primary mr-1">ANA</span>PAULA
+                </div>
+<p class="font-body text-base text-on-surface-variant font-light leading-relaxed max-w-sm">
+                    Imbituba/SC<br/>
+                    Atendimento presencial e online para todo o Brasil.
+                </p>
+<a class="inline-flex items-center space-x-3 text-primary hover:text-primary-container transition-colors" href="#">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">chat</span>
+<span class="font-body text-base font-semibold tracking-wide">WhatsApp: (48) 99999-9999</span>
+</a>
+</div>
+<!-- Links -->
+<div class="space-y-6 md:pl-16">
+<h4 class="font-body text-sm font-bold uppercase tracking-widest text-on-surface-variant">Links Úteis</h4>
+<div class="flex flex-col space-y-4">
+<a class="font-body text-base text-on-surface-variant hover:text-primary transition-all duration-300" href="#">Privacidade</a>
+<a class="font-body text-base text-on-surface-variant hover:text-primary transition-all duration-300" href="#">Termos</a>
+<a class="font-body text-base text-on-surface-variant hover:text-primary transition-all duration-300" href="#">Contato</a>
+</div>
+</div>
+<!-- Copyright -->
+<div class="md:text-right flex flex-col justify-end mt-8 md:mt-0">
+<p class="font-body text-sm uppercase tracking-widest text-on-surface-variant/70">
+                    © 2024 ANA PAULA.<br/>Todos os direitos reservados.
+                </p>
+</div>
+</div>
+</footer>
+</body></html>
